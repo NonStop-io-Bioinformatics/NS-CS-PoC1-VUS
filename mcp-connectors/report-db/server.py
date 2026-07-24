@@ -23,7 +23,11 @@ from mcp.server.fastmcp import FastMCP
 DSN = os.environ.get("REPORT_DB_DSN", "postgresql://report_svc:report_pass@localhost:5436/report_db")
 DEIDENTIFY = os.environ.get("DEIDENTIFY", "true").lower() in ("1", "true", "yes")
 
-mcp = FastMCP("ns-report-db")
+mcp = FastMCP(
+    "ns-report-db",
+    host=os.environ.get("MCP_HOST", "127.0.0.1"),
+    port=int(os.environ.get("MCP_PORT", "9004")),
+)
 
 
 def _conn():
@@ -173,4 +177,10 @@ def report_resource(report_id: str) -> str:
 
 
 if __name__ == "__main__":
-    mcp.run()
+    _t = os.environ.get("MCP_TRANSPORT", "stdio").lower()
+    if _t in ("http", "streamable-http"):
+        mcp.run(transport="streamable-http")
+    elif _t == "sse":
+        mcp.run(transport="sse")
+    else:
+        mcp.run()

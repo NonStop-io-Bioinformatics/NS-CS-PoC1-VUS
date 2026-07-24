@@ -15,7 +15,11 @@ from mcp.server.fastmcp import FastMCP
 
 DSN = os.environ.get("CASE_DB_DSN", "postgresql://case_svc:case_pass@localhost:5434/case_db")
 
-mcp = FastMCP("ns-case-db")
+mcp = FastMCP(
+    "ns-case-db",
+    host=os.environ.get("MCP_HOST", "127.0.0.1"),
+    port=int(os.environ.get("MCP_PORT", "9002")),
+)
 
 
 def _conn():
@@ -96,4 +100,10 @@ def case_resource(case_id: str) -> str:
 
 
 if __name__ == "__main__":
-    mcp.run()
+    _t = os.environ.get("MCP_TRANSPORT", "stdio").lower()
+    if _t in ("http", "streamable-http"):
+        mcp.run(transport="streamable-http")
+    elif _t == "sse":
+        mcp.run(transport="sse")
+    else:
+        mcp.run()

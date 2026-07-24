@@ -78,6 +78,27 @@ Environment variables are `KEY` / `VALUE` pairs (one per row).
 
 ---
 
+## Remote / HTTP mode (keeps the Claude Science sandbox ON)
+
+The Local-command values above run the connectors *inside* Claude Science's sandbox,
+which blocks local DB access — so they require `--dangerously-no-sandbox`. To keep the
+sandbox on, run the connectors as host-side HTTP servers and register them as
+**Remote** connectors instead (same tools, same DSNs — only the transport differs).
+
+Start them: `cd mcp-connectors && ./run-http.sh`  (stop: `./stop-http.sh`; logs in `.http-logs/`)
+
+Add connector → **Remote** → transport **Streamable HTTP** (no OAuth):
+
+| Name | URL |
+|------|-----|
+| `ns-order-db` | `http://127.0.0.1:9001/mcp` |
+| `ns-case-db` | `http://127.0.0.1:9002/mcp` |
+| `ns-variant-db` | `http://127.0.0.1:9003/mcp` |
+| `ns-report-db` | `http://127.0.0.1:9004/mcp` |
+
+Then relaunch `claude-science serve` **without** the `--dangerously-no-sandbox` flag.
+Verify the servers independently any time with `mcp-connectors/.venv/bin/python verify-http.py`.
+
 ## Notes
 - DSNs use `localhost` because Claude Science runs with `--dangerously-no-sandbox`,
   so the connectors run on the host and reach the DB ports directly.

@@ -16,7 +16,11 @@ from mcp.server.fastmcp import FastMCP
 DSN = os.environ.get("ORDER_DB_DSN", "postgresql://order_svc:order_pass@localhost:5433/order_db")
 DEIDENTIFY = os.environ.get("DEIDENTIFY", "true").lower() in ("1", "true", "yes")
 
-mcp = FastMCP("ns-order-db")
+mcp = FastMCP(
+    "ns-order-db",
+    host=os.environ.get("MCP_HOST", "127.0.0.1"),
+    port=int(os.environ.get("MCP_PORT", "9001")),
+)
 
 
 def _conn():
@@ -118,4 +122,10 @@ def list_orders(status: str = "", limit: int = 50) -> list:
 
 
 if __name__ == "__main__":
-    mcp.run()
+    _t = os.environ.get("MCP_TRANSPORT", "stdio").lower()
+    if _t in ("http", "streamable-http"):
+        mcp.run(transport="streamable-http")
+    elif _t == "sse":
+        mcp.run(transport="sse")
+    else:
+        mcp.run()

@@ -1,0 +1,15 @@
+INFO:     Started server process [1146776]
+INFO:     Waiting for application startup.
+StreamableHTTP session manager started
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:9001 (Press CTRL+C to quit)
+Created new transport with session ID: fd4ceaad088a44369848a3643695e867
+INFO:     127.0.0.1:45750 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45758 - "POST /mcp HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:45772 - "GET /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45774 - "POST /mcp HTTP/1.1" 200 OK
+Processing request of type ListToolsRequest
+INFO:     127.0.0.1:45776 - "POST /mcp HTTP/1.1" 200 OK
+Processing request of type CallToolRequest
+Terminating session: fd4ceaad088a44369848a3643695e867
+INFO:     127.0.0.1:45786 - "DELETE /mcp HTTP/1.1" 200 OK

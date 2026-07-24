@@ -20,7 +20,11 @@ DSN = os.environ.get("VARIANT_DB_DSN", "postgresql://variant_svc:variant_pass@lo
 
 VALID_CLASSES = {"Pathogenic", "Likely pathogenic", "VUS", "Likely benign", "Benign"}
 
-mcp = FastMCP("ns-variant-db")
+mcp = FastMCP(
+    "ns-variant-db",
+    host=os.environ.get("MCP_HOST", "127.0.0.1"),
+    port=int(os.environ.get("MCP_PORT", "9003")),
+)
 
 
 def _conn():
@@ -199,4 +203,10 @@ def submit_classification(
 
 
 if __name__ == "__main__":
-    mcp.run()
+    _t = os.environ.get("MCP_TRANSPORT", "stdio").lower()
+    if _t in ("http", "streamable-http"):
+        mcp.run(transport="streamable-http")
+    elif _t == "sse":
+        mcp.run(transport="sse")
+    else:
+        mcp.run()
