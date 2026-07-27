@@ -15,12 +15,27 @@ from decimal import Decimal
 import psycopg
 from psycopg.rows import dict_row
 from mcp.server.fastmcp import FastMCP
+from mcp.server.transport_security import TransportSecuritySettings
 
 DSN = os.environ.get("VARIANT_DB_DSN", "postgresql://variant_svc:variant_pass@localhost:5435/variant_db")
 
 VALID_CLASSES = {"Pathogenic", "Likely pathogenic", "VUS", "Likely benign", "Benign"}
 
-mcp = FastMCP("ns-variant-db")
+_TRANSPORT = os.environ.get("MCP_TRANSPORT", "stdio").lower()
+# Behind an HTTPS tunnel the Host header isn't localhost, so relax MCP's
+# DNS-rebinding host check when serving over HTTP/SSE.
+_SECURITY = (
+    TransportSecuritySettings(enable_dns_rebinding_protection=False)
+    if _TRANSPORT in ("http", "streamable-http", "sse")
+    else None
+)
+
+mcp = FastMCP(
+    "ns-variant-db",
+    host=os.environ.get("MCP_HOST", "127.0.0.1"),
+    port=int(os.environ.get("MCP_PORT", "9003")),
+    transport_security=_SECURITY,
+)
 
 
 def _conn():
@@ -199,4 +214,9 @@ def submit_classification(
 
 
 if __name__ == "__main__":
-    mcp.run()
+    if _TRANSPORT in ("http", "streamable-http"):
+        mcp.run(transport="streamable-http")
+    elif _TRANSPORT == "sse":
+        mcp.run(transport="sse")
+    else:
+        mcp.run()

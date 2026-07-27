@@ -1,0 +1,50 @@
+INFO:     Started server process [1700860]
+INFO:     Waiting for application startup.
+StreamableHTTP session manager started
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:9003 (Press CTRL+C to quit)
+Created new transport with session ID: a87f377d5bfc439399c8df3c26089424
+INFO:     223.228.35.229:0 - "POST /mcp HTTP/1.1" 200 OK
+Created new transport with session ID: 12278f735ccb46f7948a81e06e7eda1a
+INFO:     223.228.35.229:0 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     223.228.35.229:0 - "POST /mcp HTTP/1.1" 202 Accepted
+INFO:     223.228.35.229:0 - "POST /mcp HTTP/1.1" 200 OK
+Processing request of type CallToolRequest
+Created new transport with session ID: a49221d1a3de42a5a171771c1634b633
+INFO:     223.228.35.229:0 - "POST /mcp HTTP/1.1" 406 Not Acceptable
+Created new transport with session ID: 28d1cb33ae26445c8a14cd3fdc7113a4
+INFO:     223.228.35.229:0 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     223.228.35.229:0 - "POST /mcp HTTP/1.1" 202 Accepted
+INFO:     223.228.35.229:0 - "GET /mcp HTTP/1.1" 200 OK
+INFO:     223.228.35.229:0 - "POST /mcp HTTP/1.1" 200 OK
+Processing request of type ListToolsRequest
+INFO:     223.228.35.229:0 - "GET /mcp HTTP/1.1" 200 OK
+Created new transport with session ID: 6fa58a51a84242bdacfa6660c6a66e42
+INFO:     223.228.35.229:0 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     223.228.35.229:0 - "POST /mcp HTTP/1.1" 202 Accepted
+INFO:     223.228.35.229:0 - "GET /mcp HTTP/1.1" 200 OK
+INFO:     223.228.35.229:0 - "POST /mcp HTTP/1.1" 200 OK
+Processing request of type CallToolRequest
+INFO:     223.228.35.229:0 - "POST /mcp HTTP/1.1" 200 OK
+Processing request of type CallToolRequest
+INFO:     223.228.35.229:0 - "POST /mcp HTTP/1.1" 200 OK
+Processing request of type CallToolRequest
+INFO:     223.228.35.229:0 - "POST /mcp HTTP/1.1" 200 OK
+Processing request of type CallToolRequest
+INFO:     223.228.35.229:0 - "POST /mcp HTTP/1.1" 200 OK
+Processing request of type CallToolRequest
+INFO:     223.228.35.229:0 - "POST /mcp HTTP/1.1" 200 OK
+Processing request of type CallToolRequest
+INFO:     223.228.35.229:0 - "POST /mcp HTTP/1.1" 200 OK
+Processing request of type CallToolRequest
+INFO:     223.228.35.229:0 - "POST /mcp HTTP/1.1" 200 OK
+Processing request of type CallToolRequest
+INFO:     223.228.35.229:0 - "POST /mcp HTTP/1.1" 200 OK
+Processing request of type CallToolRequest
+INFO:     223.228.35.229:0 - "GET /mcp HTTP/1.1" 200 OK
+Created new transport with session ID: bd08ba12099243be84c31e4f8042388b
+INFO:     223.228.35.229:0 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     223.228.35.229:0 - "POST /mcp HTTP/1.1" 202 Accepted
+INFO:     223.228.35.229:0 - "GET /mcp HTTP/1.1" 200 OK
+INFO:     223.228.35.229:0 - "POST /mcp HTTP/1.1" 200 OK
+Processing request of type ListToolsRequest

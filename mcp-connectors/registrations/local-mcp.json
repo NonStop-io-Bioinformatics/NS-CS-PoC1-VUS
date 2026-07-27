@@ -1,0 +1,43 @@
+{
+  "_comment": "Version-controlled LOCAL (stdio) connector registrations for Claude Science. __REPO__ is substituted with the repo's absolute path by apply-local.sh (Claude Science needs absolute paths). Local mode runs the connectors INSIDE the sandbox, so it requires 'claude-science serve --dangerously-no-sandbox'. For sandbox-on, use Remote mode (see remote-connectors.json).",
+  "servers": [
+    {
+      "name": "ns-order-db",
+      "command": "__REPO__/mcp-connectors/.venv/bin/python",
+      "args": ["__REPO__/mcp-connectors/order-db/server.py"],
+      "env": {
+        "ORDER_DB_DSN": "postgresql://order_svc:order_pass@localhost:5433/order_db",
+        "DEIDENTIFY": "true"
+      },
+      "description": "Order DB MCP Connector for Claude Science (read-only, de-identified)"
+    },
+    {
+      "name": "ns-case-db",
+      "command": "__REPO__/mcp-connectors/.venv/bin/python",
+      "args": ["__REPO__/mcp-connectors/case-db/server.py"],
+      "env": {
+        "CASE_DB_DSN": "postgresql://case_svc:case_pass@localhost:5434/case_db"
+      },
+      "description": "Case DB MCP Connector for Claude Science (read-only)"
+    },
+    {
+      "name": "ns-variant-db",
+      "command": "__REPO__/mcp-connectors/.venv/bin/python",
+      "args": ["__REPO__/mcp-connectors/variant-db/server.py"],
+      "env": {
+        "VARIANT_DB_DSN": "postgresql://variant_svc:variant_pass@localhost:5435/variant_db"
+      },
+      "description": "Variant DB / Knowledge Base MCP Connector (read + gated reclassification write)"
+    },
+    {
+      "name": "ns-report-db",
+      "command": "__REPO__/mcp-connectors/.venv/bin/python",
+      "args": ["__REPO__/mcp-connectors/report-db/server.py"],
+      "env": {
+        "REPORT_DB_DSN": "postgresql://report_svc:report_pass@localhost:5436/report_db",
+        "DEIDENTIFY": "true"
+      },
+      "description": "Report DB MCP Connector for Claude Science (read + gated reanalysis flag, de-identified)"
+    }
+  ]
+}
