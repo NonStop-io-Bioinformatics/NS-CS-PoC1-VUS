@@ -78,29 +78,37 @@ Environment variables are `KEY` / `VALUE` pairs (one per row).
 
 ---
 
-## Remote / HTTP mode (keeps the Claude Science sandbox ON)
+## Remote / HTTPS mode (keeps the Claude Science sandbox ON)
 
-The Local-command values above run the connectors *inside* Claude Science's sandbox,
-which blocks local DB access — so they require `--dangerously-no-sandbox`. To keep the
-sandbox on, run the connectors as host-side HTTP servers and register them as
-**Remote** connectors instead (same tools, same DSNs — only the transport differs).
+Local-command connectors run *inside* the sandbox and can't reach the DBs, so they
+require `--dangerously-no-sandbox`. To keep the sandbox on, register them as **Remote**
+— but Claude Science's `safeFetch` accepts **public HTTPS only** (no http, no
+localhost). So we run them as host-side HTTP servers and expose each via an HTTPS tunnel:
 
-Start them: `cd mcp-connectors && ./run-http.sh`  (stop: `./stop-http.sh`; logs in `.http-logs/`)
+```bash
+cd mcp-connectors
+./run-http.sh       # start the 4 HTTP servers on 127.0.0.1:9001-9004
+./run-tunnels.sh    # prints a public https://<random>.trycloudflare.com/mcp per connector
+```
 
-Add connector → **Remote** → transport **Streamable HTTP** (no OAuth):
+Then in Claude Science: Add connector → **Remote** → transport **Streamable HTTP**
+(no OAuth), one per printed URL. Relaunch `claude-science serve` (no
+`--dangerously-no-sandbox`). Stop with `./stop-tunnels.sh` then `./stop-http.sh`.
 
-| Name | URL |
-|------|-----|
-| `ns-order-db` | `http://127.0.0.1:9001/mcp` |
-| `ns-case-db` | `http://127.0.0.1:9002/mcp` |
-| `ns-variant-db` | `http://127.0.0.1:9003/mcp` |
-| `ns-report-db` | `http://127.0.0.1:9004/mcp` |
-
-Then relaunch `claude-science serve` **without** the `--dangerously-no-sandbox` flag.
-Verify the servers independently any time with `mcp-connectors/.venv/bin/python verify-http.py`.
+Requirements / caveats:
+- Needs `cloudflared` (in `~/.local/bin`); `run-tunnels.sh` forces `--protocol http2`
+  (the default QUIC/UDP path is blocked in this environment).
+- The servers relax MCP's DNS-rebinding host check in HTTP mode (tunnel Host isn't
+  localhost), otherwise the handshake fails with `421 Invalid Host`.
+- **Tunnel URLs are ephemeral** — they change on every `run-tunnels.sh` restart, so
+  re-register after a restart. A stable URL needs a *named* Cloudflare tunnel
+  (Cloudflare account + a domain).
+- **Security:** quick-tunnel URLs are public and unauthenticated — synthetic data
+  only; stop them after use. Add bearer-token auth before exposing anything real.
 
 ## Notes
-- DSNs use `localhost` because Claude Science runs with `--dangerously-no-sandbox`,
-  so the connectors run on the host and reach the DB ports directly.
+- DSNs use `localhost` because the connector processes run on the **host** — either as
+  Local-mode stdio, or as the HTTP servers behind the tunnel — so they reach the DB
+  ports directly.
 - Ports `5433–5436` map to order / case / variant / report DB respectively.
-- These match the live registrations in `~/.claude-science/mcp/local-mcp.json`.
+- Local-mode values match the live registrations in `~/.claude-science/mcp/local-mcp.json`.

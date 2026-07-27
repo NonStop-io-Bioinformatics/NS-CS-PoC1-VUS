@@ -1,0 +1,9 @@
+{
+  "_comment": "REMOTE (HTTPS) connector registrations for Claude Science -- the sandbox-compatible mode. Claude Science's safeFetch requires a PUBLIC HTTPS url (http/localhost are rejected), so the host-side HTTP servers must be exposed via HTTPS tunnels: run mcp-connectors/run-http.sh then run-tunnels.sh, which prints one public 'https://<random>.trycloudflare.com/mcp' per connector. Register each via Add connector -> Remote -> transport 'Streamable HTTP' (no OAuth), then run 'claude-science serve' WITHOUT --dangerously-no-sandbox. The 'url' values below are placeholders: quick-tunnel URLs are EPHEMERAL (they change every run-tunnels.sh restart) so re-register after a restart; a stable URL needs a named Cloudflare tunnel. Public + unauthenticated -> synthetic data only. 'origin' is the local server each tunnel points at.",
+  "connectors": [
+    { "name": "ns-order-db",   "transport": "streamable-http", "url": "https://<from run-tunnels.sh>/mcp", "origin": "http://127.0.0.1:9001/mcp" },
+    { "name": "ns-case-db",    "transport": "streamable-http", "url": "https://<from run-tunnels.sh>/mcp", "origin": "http://127.0.0.1:9002/mcp" },
+    { "name": "ns-variant-db", "transport": "streamable-http", "url": "https://<from run-tunnels.sh>/mcp", "origin": "http://127.0.0.1:9003/mcp" },
+    { "name": "ns-report-db",  "transport": "streamable-http", "url": "https://<from run-tunnels.sh>/mcp", "origin": "http://127.0.0.1:9004/mcp" }
+  ]
+}

@@ -12,14 +12,25 @@ from decimal import Decimal
 import psycopg
 from psycopg.rows import dict_row
 from mcp.server.fastmcp import FastMCP
+from mcp.server.transport_security import TransportSecuritySettings
 
 DSN = os.environ.get("ORDER_DB_DSN", "postgresql://order_svc:order_pass@localhost:5433/order_db")
 DEIDENTIFY = os.environ.get("DEIDENTIFY", "true").lower() in ("1", "true", "yes")
+
+_TRANSPORT = os.environ.get("MCP_TRANSPORT", "stdio").lower()
+# Behind an HTTPS tunnel the Host header isn't localhost, so relax MCP's
+# DNS-rebinding host check when serving over HTTP/SSE.
+_SECURITY = (
+    TransportSecuritySettings(enable_dns_rebinding_protection=False)
+    if _TRANSPORT in ("http", "streamable-http", "sse")
+    else None
+)
 
 mcp = FastMCP(
     "ns-order-db",
     host=os.environ.get("MCP_HOST", "127.0.0.1"),
     port=int(os.environ.get("MCP_PORT", "9001")),
+    transport_security=_SECURITY,
 )
 
 
@@ -122,10 +133,9 @@ def list_orders(status: str = "", limit: int = 50) -> list:
 
 
 if __name__ == "__main__":
-    _t = os.environ.get("MCP_TRANSPORT", "stdio").lower()
-    if _t in ("http", "streamable-http"):
+    if _TRANSPORT in ("http", "streamable-http"):
         mcp.run(transport="streamable-http")
-    elif _t == "sse":
+    elif _TRANSPORT == "sse":
         mcp.run(transport="sse")
     else:
         mcp.run()
